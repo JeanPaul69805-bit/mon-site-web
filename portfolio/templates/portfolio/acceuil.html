@@ -52,7 +52,7 @@
             Mon ambition est de concevoir des applications modernes,
             évolutives et maintenables.
         </p>
-
+        <li><a href="#experiences">Parcours</a></li>
         <a href="#projets" class="btn">
             Découvrir mes projets
         </a>
@@ -98,7 +98,6 @@
             </div>
 
     </section>
-<!-- À propos -->
     
 <!-- À propos -->
 <section id="apropos" class="about">
@@ -133,6 +132,37 @@
     </div>
 
 </section>
+<!--Experiences et  formations-->
+    <section id="experiences" class="experiences">
+        <h2>
+            Mon Parcours 
+        </h2>
+        <a href="{%url 'ajouter_experience'%}" class="btn">Ajouter une experience</a>
+        <div class="experiences-container">
+            {% for experience in experiences %}
+            <div class="experience-card">
+                <h3>
+                    {{experience.poste}}
+                </h3>
+                <h4>
+                    {{experience.entreprise}}
+                </h4>
+                <p>{{experience.description}}</p>
+                <span>
+                    {{experience.date_debut|date:"m/Y"}}-
+                    {% if experience.date_fin %}
+                    {{experience.date_fin|date:"m/Y"}} 
+                    {% else %}
+                    En Cours
+                    {% endif %}
+                </span>
+
+            </div>
+            {% empty %}
+            <p>Aucune experience ou formation enregistrée.</p>
+            {% endfor %}
+        </div>
+    </section>
 
     <!-- Projets -->
     <section id="projets" class="projects">

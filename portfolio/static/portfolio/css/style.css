@@ -364,3 +364,85 @@ footer {
         height: 270px;
     }
 }
+
+/* =========================
+   EXPERIENCES ET FORMATIONS
+========================= */
+
+.experiences {
+    padding: 80px 10%;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.experiences h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 45px;
+}
+
+.experiences-container {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.experience-card {
+    position: relative;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 5px solid #38bdf8;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.experience-card:hover {
+    transform: translateX(6px);
+}
+
+.experience-card h3 {
+    color: #0f172a;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.experience-card h4 {
+    color: #0284c7;
+    margin-bottom: 15px;
+}
+
+.experience-card p {
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.experience-card span {
+    display: inline-block;
+    color: #0284c7;
+    background: #e0f2fe;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .experiences {
+        padding: 55px 6%;
+    }
+
+    .experiences h2 {
+        font-size: 1.6rem;
+    }
+
+    .experience-card {
+        padding: 20px;
+    }
+
+}

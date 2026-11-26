@@ -1,6 +1,6 @@
 
 from django import forms
-from .models import Projet
+from .models import Projet, Experience
 
 
 class ProjetForm(forms.ModelForm):
@@ -42,3 +42,44 @@ class ProjetForm(forms.ModelForm):
             )
 
         return nom
+
+class ExperienceForm(forms.ModelForm):
+
+    class Meta:
+        model = Experience
+
+        fields = [
+            'poste',
+            'entreprise',
+            'description',
+            'date_debut',
+            'date_fin'
+        ]
+
+        widgets = {
+            'poste': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ex : Étudiant en Génie Logiciel'
+            }),
+
+            'entreprise': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ex : Institut Matemfen'
+            }),
+
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Décris ton expérience...'
+            }),
+
+            'date_debut': forms.DateInput(attrs={
+                'class': 'form-control',
+                'type': 'date'
+            }),
+
+            'date_fin': forms.DateInput(attrs={
+                'class': 'form-control',
+                'type': 'date'
+            }),
+        }
